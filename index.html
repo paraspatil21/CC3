@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIT University | MBA Program</title>
+<style>
+/* --- General Reset --- */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+body {background:#f0f4ff; color:#111; overflow-x:hidden;}
+
+/* --- Header --- */
+header {
+    background: linear-gradient(90deg, #0a1a3f, #102b6a);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+header h1 {font-size:1.6rem; letter-spacing:1px;}
+nav ul {list-style:none; display:flex; gap:25px;}
+nav a {color:white; text-decoration:none; font-weight:500; transition:0.3s;}
+nav a:hover {color:#00aaff;}
+
+/* --- Hero Section --- */
+.hero {
+    position:relative;
+    width:100%;
+    height:90vh;
+    overflow:hidden;
+    margin-top:70px;
+}
+.hero video {
+    position:absolute; top:0; left:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+.hero-content {
+    position:relative;
+    z-index:2;
+    text-align:center;
+    top:45%;
+}
+.hero-content h2 {
+    font-size:3rem;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.6);
+}
+.hero-content p {
+    margin-top:10px; font-size:1.2rem;
+}
+
+/* --- Rankings Section --- */
+.rankings {background:#f8faff; padding:80px 50px; text-align:center;}
+.rankings h2 {margin-bottom:40px; color:#0a1a3f; font-size:2rem;}
+.ranking-cards {
+  display:flex;
+  gap:25px;
+  justify-content:center;
+  flex-wrap:wrap;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+.ranking-cards .card {
+  flex:0 0 220px;
+  background:rgba(255,255,255,0.95);
+  border-radius:15px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,115,230,0.1);
+  transition:0.3s;
+  border:1px solid #00aaff33;
+}
+.ranking-cards .card:hover {
+  box-shadow:0 15px 35px rgba(0,115,230,0.25);
+  transform:translateY(-5px);
+}
+.ranking-cards .card img {
+  width:80px;
+  margin-bottom:15px;
+}
+
+/* --- Common Card Style --- */
+.card-container {display:grid; gap:25px; padding:0 50px;}
+.card {
+    background: rgba(255,255,255,0.9);
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,115,230,0.15);
+    transition:0.4s;
+    border:1px solid #00aaff33;
+}
+.card:hover {
+    box-shadow:0 20px 40px rgba(0,115,230,0.3);
+    transform:translateY(-10px) scale(1.03);
+}
+.card h3 {color:#0a1a3f; margin-bottom:12px;}
+.card p {color:#333; line-height:1.5;}
+.card img {width:80px; margin-bottom:15px; transition:0.4s;}
+.card:hover img {transform:scale(1.1) rotate(10deg);}
+
+/* --- Sections --- */
+.section {padding:80px 0; text-align:center;}
+.section h2 {font-size:2rem; margin-bottom:50px; color:#0a1a3f;}
+.cards-4 {grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); display:grid; justify-items:center; gap:25px;}
+.cards-2 {grid-template-columns:repeat(2, 1fr); display:grid; justify-items:center; gap:25px;}
+.cards-3 {grid-template-columns:repeat(3, 1fr); display:grid; justify-items:center; gap:25px; margin:auto; width:80%;}
+.cards-8 {grid-template-columns:repeat(4, 1fr); display:grid; justify-items:center; gap:25px; margin-bottom:25px;}
+.chart-container {width:80%; margin:50px auto; display:flex; justify-content:space-around; flex-wrap:wrap; gap:50px;}
+
+/* --- Footer --- */
+footer {
+    background:#0a1a3f;
+    color:white;
+    text-align:center;
+    padding:25px 0;
+    font-size:0.9rem;
+}
+
+/* --- Pie Chart --- */
+.pie-chart {
+    position:relative;
+    width:150px; height:150px;
+    border-radius:50%;
+    background:conic-gradient(#0073e6 0% 70%, #00c3ff 70% 100%);
+    display:flex; align-items:center; justify-content:center;
+    color:#0a1a3f; font-weight:700; font-size:1.2rem;
+}
+.pie-label {position:absolute; text-align:center;}
+
+/* --- Responsive --- */
+@media(max-width:1024px){
+    .cards-3, .cards-8, .cards-4, .cards-2 {grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VIT University</h1>
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Programs</a></li>
+<li><a href="#">Admissions</a></li>
+<li><a href="#">Rankings</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <video autoplay muted loop>
+    <source src="videoplayback.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h2 style="color:white; text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">
+      Transform Your Future with VIT MBA
+    </h2>
+    <p style="color:white; text-shadow: 1px 1px 6px rgba(0,0,0,0.6);">
+      Empowering future leaders through innovation, excellence, and industry-driven learning.
+    </p>
+  </div>
+</section>
+
+<!-- RANKINGS SECTION -->
+<section class="rankings section">
+  <h2>Global & National Rankings</h2>
+  <div class="ranking-cards">
+    <div class="card">
+      <img src="img/1.png" alt="NIRF">
+      <h3>NIRF 2024</h3>
+      <p>10th University<br>13th Research<br>19th Overall</p>
+    </div>
+
+    <div class="card">
+      <img src="img/2.png" alt="THE">
+      <h3>THE Impact Ranking</h3>
+      <p>501–600 Global<br>601–800 University</p>
+    </div>
+
+    <div class="card">
+      <img src="img/3.png" alt="Shanghai">
+      <h3>Shanghai Ranking</h3>
+      <p>501–600 World<br>2nd in India</p>
+    </div>
+
+    <div class="card">
+      <img src="img/4.png" alt="QS">
+      <h3>QS Ranking</h3>
+      <p>551–600 Global</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1st Section: About Us -->
+<section class="section">
+<h2>About VIT MBA Program</h2>
+<div class="card-container cards-4">
+<div class="card"><h3>Transformative Learning</h3><p>Industry-relevant curriculum and live projects to accelerate your career.</p></div>
+<div class="card"><h3>Expert Faculty</h3><p>Learn from top management experts and practitioners.</p></div>
+<div class="card"><h3>Global Recognition</h3><p>Accredited by leading boards and recognized worldwide.</p></div>
+<div class="card"><h3>Career Growth</h3><p>Unlock high-paying job opportunities across industries.</p></div>
+</div>
+</section>
+
+<!-- 2nd Section: 8 Images Cards -->
+<section class="section">
+<h2>Specializations & Highlights</h2>
+<div class="card-container cards-8">
+<div class="card"><img src="img/dm_imresizer.jpg"><h3>Marketing</h3></div>
+<div class="card"><img src="img/finance_imresizer.jpg"><h3>Finance</h3></div>
+<div class="card"><img src="img/Hr_imresizer.jpg"><h3>HR</h3></div>
+<div class="card"><img src="img/bi_imresizer.jpg"><h3>Business Analytics</h3></div>
+<div class="card"><img src="img/dm_imresizer.jpg"><h3>Digital Marketing</h3></div>
+<div class="card"><img src="img/om_imresizer.jpg"><h3>Operations</h3></div>
+<div class="card"><img src="img/network_imresizer.jpg"><h3>Security Analysis</h3></div>
+<div class="card"><img src="img/pm_imresizer.jpg"><h3>Portfolio Management</h3></div>
+</div>
+</section>
+
+<!-- 3rd Section: 4 Cards -->
+<section class="section">
+<h2>Admissions & Eligibility</h2>
+<div class="card-container cards-4">
+<div class="card"><h3>Eligibility</h3><p>Graduate with minimum 50% marks.</p></div>
+<div class="card"><h3>Programme Fee</h3><p>₹1,80,000 | Application Fee: ₹1,200</p></div>
+<div class="card"><h3>Duration</h3><p>24 Months | Mixed Mode (Live + Recorded)</p></div>
+<div class="card"><h3>Batch Start</h3><p>January 2026 | Tentative Date</p></div>
+</div>
+</section>
+
+<!-- 4th Section: 2 + 3 Cards -->
+<section class="section">
+<h2>Program Features & Skills</h2>
+<div class="card-container cards-2">
+<div class="card"><h3>Leadership Skills</h3><p>Strategic management, business communications, and decision making.</p></div>
+<div class="card"><h3>Electives</h3><p>Specialize in Marketing, Finance, Analytics, HR and more.</p></div>
+</div>
+<div class="card-container cards-3">
+<div class="card"><h3>Industry Case Studies</h3><p>Real-world projects from companies like Zomato, ITC, Ola.</p></div>
+<div class="card"><h3>Alumni Network</h3><p>Access to exclusive events and networking opportunities.</p></div>
+<div class="card"><h3>Scholarships</h3><p>Exclusive scholarships for defence, alumni & employees.</p></div>
+</div>
+</section>
+
+<!-- 5th Section: Stats - Animated Pie & Line Charts -->
+<section class="section">
+  <h2>Admissions & Placement Statistics</h2>
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:50px;">
+    
+    <!-- Pie Charts Container -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:30px; text-align:center;">
+      <canvas id="chart1" width="150" height="150"></canvas>
+      <canvas id="chart2" width="150" height="150"></canvas>
+      <canvas id="chart3" width="150" height="150"></canvas>
+      <canvas id="chart4" width="150" height="150"></canvas>
+      <canvas id="chart5" width="150" height="150"></canvas>
+    </div>
+
+    <!-- Line Chart Card -->
+    <div class="card" style="width:400px; height:300px;">
+      <h3>Placement Growth (2020-2025)</h3>
+      <canvas id="lineChart" style="margin-top:20px;"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Add this script before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// --- Pie Charts Data ---
+const pieData = [
+  {id:'chart1', label:'Admissions', value:90, color:'#0073e6'},
+  {id:'chart2', label:'Placements', value:88, color:'#00b3b3'},
+  {id:'chart3', label:'Salary Hike', value:77, color:'#00cc66'},
+  {id:'chart4', label:'MBA Hiring', value:91, color:'#ffaa00'},
+  {id:'chart5', label:'Student Satisfaction', value:95, color:'#ff3366'}
+];
+
+pieData.forEach(d => {
+  new Chart(document.getElementById(d.id), {
+    type: 'doughnut',
+    data: {
+      labels: [d.label, 'Remaining'],
+      datasets: [{
+        data: [d.value, 100 - d.value],
+        backgroundColor: [d.color, '#e0e0e0'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '70%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true },
+        title: {
+          display: true,
+          text: d.value + '%',
+          color: '#111',
+          font: { size: 18, weight: 'bold' }
+        }
+      },
+      animation: {
+        animateScale: true,
+        animateRotate: true
+      }
+    }
+  });
+});
+
+// --- Line Chart (Placement Growth) ---
+new Chart(document.getElementById('lineChart'), {
+  type: 'line',
+  data: {
+    labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+    datasets: [{
+      label: 'Placement %',
+      data: [65, 72, 80, 86, 91, 95],
+      fill: false,
+      borderColor: '#0073e6',
+      tension: 0.4,
+      borderWidth: 3,
+      pointBackgroundColor: '#0073e6',
+    }]
+  },
+  options: {
+    scales: {
+      y: { beginAtZero: true, max: 100 }
+    },
+    plugins: {
+      legend: { display: false }
+    },
+    animation: {
+      duration: 2000,
+      easing: 'easeOutBounce'
+    }
+  }
+});
+</script>
+
+<!-- 6th Section: Summary Card -->
+<section class="section">
+<h2>Program Summary</h2>
+<div class="card-container cards-4">
+<div class="card"><h3>Program Duration</h3><p>24 Months, blended learning (Live + Recorded)</p></div>
+<div class="card"><h3>Mode of Study</h3><p>Flexible online MBA accessible globally.</p></div>
+<div class="card"><h3>Certificate</h3><p>Industry-recognized degree from VIT University.</p></div>
+<div class="card"><h3>Support</h3><p>Career guidance, mentorship, and placement assistance.</p></div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+© 2025 Course Connect Paras Patil | All Rights Reserved
+</footer>
+
+</body>
+</html>
